@@ -101,11 +101,40 @@ Deployment notes:
 - Static assets are configured for long-lived immutable caching through Cloudflare headers.
 - Live deployment: https://frontend-assessment-arinze.xboss000000.workers.dev
 
+## Bonus Task Attempted
+
+Attempted bonus: `B-1 Cloudflare Workers Edge Caching with OpenNext`
+
+What was implemented:
+
+- The listing page response for `/` is wrapped at the Cloudflare Worker layer in `worker/index.mjs`.
+- The worker stores cacheable HTML responses in the Workers Cache API and adds a visible `x-cache-status` response header.
+- The homepage currently uses `Cache-Control: public, s-maxage=300, stale-while-revalidate=60`.
+
+How to verify:
+
+```bash
+curl -s -D - https://frontend-assessment-arinze.xboss000000.workers.dev/ -o /dev/null
+sleep 3
+curl -s -D - https://frontend-assessment-arinze.xboss000000.workers.dev/ -o /dev/null
+```
+
+Expected behavior:
+
+- first request: `x-cache-status: MISS`
+- subsequent request after cache fill: `x-cache-status: HIT`
+
+OpenNext / Cloudflare notes:
+
+- Next.js data caching is still configured with `revalidate` in the application fetch layer.
+- The Cloudflare Worker wrapper adds an extra edge cache for the rendered listing page HTML.
+- This means the app uses both Next.js cache semantics for application data and Cloudflare edge caching for the listing-page response.
+
 ## Trade-offs And Limitations
 
 - When search and category filters are combined, the app fetches the full product set from DummyJSON and filters server-side before paginating. This keeps the UX compliant and shareable, but a larger production dataset would need a more query-capable upstream API.
-- The current implementation focuses on the core rubric first rather than bonus tasks.
-- A live Cloudflare deployment still needs to be executed from an authenticated Cloudflare account.
+- Edge caching is currently focused on the listing route rather than the detail route because the bonus explicitly targeted listing-page verification.
+- The Worker-level cache is intentionally conservative and only targets document requests for the listing route.
 
 ## If I Had 2 More Hours
 
