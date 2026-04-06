@@ -2,6 +2,8 @@
 
 A production-minded Content Explorer built with Next.js App Router, TypeScript, Tailwind CSS, and the public DummyJSON API.
 
+Live URL: https://frontend-assessment-arinze.xboss000000.workers.dev
+
 ## Setup
 
 ```bash
@@ -97,6 +99,7 @@ Deployment notes:
 - The project uses `@opennextjs/cloudflare` and `wrangler`.
 - The Wrangler config enables `nodejs_compat`, which is required for this setup.
 - Static assets are configured for long-lived immutable caching through Cloudflare headers.
+- Live deployment: https://frontend-assessment-arinze.xboss000000.workers.dev
 
 ## Trade-offs And Limitations
 
